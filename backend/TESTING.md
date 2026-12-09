@@ -22,7 +22,15 @@ Respuesta esperada:
 - Incluye DARKER AI Mock Provider.
 - message: Proveedores registrados en DARKER AI.
 
-### 3. Ejecución de tareas de IA
+### 3. Model Hub
+GET /api/model-hub
+
+Respuesta esperada:
+- models: lista de modelos registrados.
+- Incluye DARKER AI Mock Model.
+- message: Model Hub de DARKER AI operativo.
+
+### 4. Ejecución de tareas de IA
 POST /api/ai
 
 Tareas de prueba admitidas:
@@ -32,7 +40,7 @@ Tareas de prueba admitidas:
 
 El proveedor simulado devuelve una respuesta de prueba. No genera imágenes reales ni utiliza modelos externos.
 
-### 4. Ruta inexistente
+### 5. Ruta inexistente
 GET /api/otra-ruta
 
 Respuesta esperada:
@@ -49,5 +57,6 @@ Respuesta esperada:
 Backend inicial creado.
 Sistema de proveedores registrado.
 Proveedor simulado disponible.
+Model Hub integrado en el código.
 Pruebas documentadas.
 Proveedores reales pendientes de conexión.
