@@ -1,8 +1,11 @@
 
 /**
- * DARKER AI - Backend Entry Point
- * Cloudflare Workers
+ * DARKER AI
+ * Backend principal - Cloudflare Workers
  */
+
+import { executeAI } from "./router/router-service.js";
+import { getAllProviders } from "./providers/provider-registry.js";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -31,7 +34,7 @@ export default {
       });
     }
 
-    if (url.pathname === "/api/health") {
+    if (url.pathname === "/api/health" && request.method === "GET") {
       return response({
         name: "DARKER AI",
         status: "online",
@@ -39,11 +42,27 @@ export default {
       });
     }
 
-    if (url.pathname === "/api/models") {
+    if (url.pathname === "/api/models" && request.method === "GET") {
       return response({
-        models: [],
-        message: "Los proveedores todavía no están conectados."
+        models: getAllProviders(),
+        message: "Proveedores registrados en DARKER AI."
       });
+    }
+
+    if (url.pathname === "/api/ai" && request.method === "POST") {
+      try {
+        const requestData = await request.json();
+
+        const result = await executeAI(requestData, env);
+
+        return response(result, result.success ? 200 : 400);
+
+      } catch (error) {
+        return response({
+          success: false,
+          error: "No se pudo procesar la solicitud."
+        }, 400);
+      }
     }
 
     return response({
