@@ -1,13 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080808">
-
-  <title>DARKER AI</title>
-
+  <title>DARKER AI - Studio</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -15,17 +12,46 @@
 
   <header>
     <h1>DARKER AI</h1>
-    <p>Artificial Intelligence Studio</p>
+    <p>ARTIFICIAL INTELLIGENCE STUDIO</p>
   </header>
 
   <main>
-    <section>
-      <h2>Tu centro de inteligencia artificial</h2>
-      <p>Explora, crea y transforma tus ideas.</p>
+    <section class="welcome">
+      <h2>Bienvenido a DARKER AI</h2>
+      <p>Tu espacio para crear, explorar y transformar ideas.</p>
+    </section>
 
-      <button id="startButton">
-        INICIAR DARKER AI
+    <section class="studio">
+      <h2>IMAGE STUDIO</h2>
+      <p>Crea y transforma tus imágenes con inteligencia artificial.</p>
+
+      <label for="prompt">Describe lo que quieres crear</label>
+      <textarea
+        id="prompt"
+        placeholder="Describe tu imagen..."
+        rows="4">
+      </textarea>
+
+      <label for="imageInput">Selecciona una imagen</label>
+      <input
+        type="file"
+        id="imageInput"
+        accept="image/*">
+
+      <img
+        id="imagePreview"
+        alt="Vista previa"
+        hidden>
+
+      <button id="generateButton">
+        GENERAR IMAGEN
       </button>
+
+      <button id="editButton">
+        PREPARAR EDICIÓN
+      </button>
+
+      <p id="status">Image Studio preparado.</p>
     </section>
   </main>
 
