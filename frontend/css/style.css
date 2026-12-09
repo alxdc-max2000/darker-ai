@@ -1,12 +1,12 @@
 
-/* DARKER AI - Professional Interface */
+/* DARKER AI - Professional Design */
 
 :root {
   --background: #080808;
   --surface: #111111;
   --surface-light: #1b1b1b;
   --primary: #a00000;
-  --primary-hover: #d00000;
+  --primary-hover: #cc0000;
   --text: #ffffff;
   --muted: #999999;
   --border: #292929;
@@ -25,7 +25,7 @@ body {
 }
 
 header {
-  padding: 25px 20px;
+  padding: 25px 15px;
   border-bottom: 1px solid var(--border);
   text-align: center;
 }
@@ -38,26 +38,30 @@ header h1 {
 
 header p {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 3px;
 }
 
 main {
-  width: 90%;
-  max-width: 900px;
-  margin: 70px auto;
+  width: 92%;
+  max-width: 850px;
+  margin: 35px auto;
 }
 
 section {
-  padding: 35px 20px;
+  margin-bottom: 22px;
+  padding: 25px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 15px;
+  border-radius: 14px;
+}
+
+.welcome {
   text-align: center;
 }
 
 section h2 {
-  font-size: 26px;
+  font-size: 22px;
 }
 
 section p {
@@ -65,17 +69,77 @@ section p {
   line-height: 1.6;
 }
 
+.studio label {
+  display: block;
+  margin: 20px 0 10px;
+  font-size: 14px;
+}
+
+textarea {
+  width: 100%;
+  padding: 15px;
+  background: var(--surface-light);
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  resize: vertical;
+}
+
+input[type="file"] {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: var(--surface-light);
+  color: var(--muted);
+  border-radius: 8px;
+}
+
 button {
-  margin-top: 25px;
-  padding: 15px 25px;
+  width: 100%;
+  margin-top: 15px;
+  padding: 15px;
   background: var(--primary);
   color: white;
   border: none;
-  border-radius: 7px;
+  border-radius: 8px;
   font-weight: bold;
   cursor: pointer;
 }
 
 button:hover {
   background: var(--primary-hover);
+}
+
+#imagePreview {
+  display: block;
+  max-width: 100%;
+  max-height: 350px;
+  margin: 20px auto;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+#imagePreview[hidden] {
+  display: none;
+}
+
+#status {
+  margin-top: 20px;
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  main {
+    margin: 20px auto;
+  }
+
+  section {
+    padding: 18px;
+  }
+
+  header h1 {
+    font-size: 25px;
+  }
 }
