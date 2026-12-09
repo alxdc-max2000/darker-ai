@@ -6,6 +6,7 @@
 
 import { executeAI } from "./router/router-service.js";
 import { getAllProviders } from "./providers/provider-registry.js";
+import { initializeModels } from "./models/model-bootstrap.js";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -49,10 +50,16 @@ export default {
       });
     }
 
+    if (url.pathname === "/api/model-hub" && request.method === "GET") {
+      return response({
+        models: initializeModels(),
+        message: "Model Hub de DARKER AI operativo."
+      });
+    }
+
     if (url.pathname === "/api/ai" && request.method === "POST") {
       try {
         const requestData = await request.json();
-
         const result = await executeAI(requestData, env);
 
         return response(result, result.success ? 200 : 400);
