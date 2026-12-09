@@ -4,12 +4,12 @@
  * Registro central de modelos.
  */
 
+import { validateModel } from "./model-validator.js";
+
 const models = [];
 
 export function registerModel(model) {
-  if (!model || !model.id || !model.providerId) {
-    throw new Error("Configuración de modelo inválida.");
-  }
+  validateModel(model);
 
   const exists = models.some(
     item => item.id === model.id
