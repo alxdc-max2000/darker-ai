@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Darker AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #08080d;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px;
+  border-bottom: 1px solid #242430;
+  text-align: center;
+}
+
+header h1 {
+  color: #a855f7;
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+header p {
+  color: #888;
+  font-size: 13px;
+}
+
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 22px;
+}
+
+h2 {
+  font-size: 23px;
+}
+
+.description {
+  color: #999;
+  font-size: 14px;
+}
+
+textarea {
+  width: 100%;
+  height: 120px;
+  padding: 15px;
+  background: #15151f;
+  color: white;
+  border: 1px solid #383044;
+  border-radius: 12px;
+  resize: vertical;
+  font-size: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 12px;
+  background: #8b35d1;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+button:active {
+  opacity: .8;
+}
+
+.upload {
+  margin-top: 25px;
+  padding: 20px;
+  border: 1px dashed #70449a;
+  border-radius: 12px;
+  text-align: center;
+}
+
+input {
+  max-width: 100%;
+  margin-top: 12px;
+}
+
+img {
+  display: none;
+  max-width: 100%;
+  max-height: 350px;
+  margin: 20px auto;
+  border-radius: 12px;
+}
+
+#status {
+  color: #b98bea;
+  text-align: center;
+  font-size: 13px;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  color: #666;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>DARKER AI</h1>
+  <p>Artificial Intelligence Studio</p>
+</header>
+
+<main>
+
+  <h2>Crea algo extraordinario</h2>
+
+  <p class="description">
+    Describe tu imaginación y prepara tu próxima creación.
+  </p>
+
+  <textarea id="prompt"
+    placeholder="Describe la imagen que quieres crear..."></textarea>
+
+  <button onclick="generate()">
+    ✦ GENERAR IMAGEN
+  </button>
+
+  <div class="upload">
+    <h3>Modificar imágenes</h3>
+    <p class="description">
+      Selecciona una imagen desde tu teléfono.
+    </p>
+
+    <input type="file"
+      id="file"
+      accept="image/*"
+      onchange="previewImage(event)">
+
+    <img id="preview">
+  </div>
+
+  <p id="status">
+    Darker AI está preparado.
+  </p>
+
+</main>
+
+<footer>
+  DARKER AI © 2026
+  <br>
+  Powered by Artificial Intelligence
+</footer>
+
+<script>
+function generate() {
+  const prompt = document
+    .getElementById("prompt").value.trim();
+
+  const status = document.getElementById("status");
+
+  if (!prompt) {
+    status.textContent =
+      "Primero escribe una descripción.";
+    return;
+  }
+
+  status.textContent =
+    "Interfaz preparada. Próximamente conectaremos el motor de IA.";
+}
+
+function previewImage(event) {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  const preview = document.getElementById("preview");
+  const status = document.getElementById("status");
+
+  if (!file.type.startsWith("image/")) {
+    status.textContent = "Selecciona una imagen válida.";
+    return;
+  }
+
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+
+  status.textContent =
+    "Imagen cargada correctamente.";
+}
+</script>
+
+</body>
+</html>
