@@ -2,7 +2,7 @@
 # DARKER AI - Backend Testing
 
 ## Objetivo
-Verificar que el backend responda correctamente antes de conectar proveedores de inteligencia artificial.
+Verificar que el backend responda correctamente antes de conectar proveedores reales de inteligencia artificial.
 
 ## Rutas disponibles
 
@@ -14,14 +14,25 @@ Respuesta esperada:
 - status: online
 - version: 1.0.0
 
-### 2. Lista de modelos
+### 2. Lista de proveedores
 GET /api/models
 
 Respuesta esperada:
-- models: lista vacía inicialmente.
-- message: indica que los proveedores todavía no están conectados.
+- models: lista de proveedores registrados.
+- Incluye DARKER AI Mock Provider.
+- message: Proveedores registrados en DARKER AI.
 
-### 3. Ruta inexistente
+### 3. Ejecución de tareas de IA
+POST /api/ai
+
+Tareas de prueba admitidas:
+- chat
+- image
+- image-edit
+
+El proveedor simulado devuelve una respuesta de prueba. No genera imágenes reales ni utiliza modelos externos.
+
+### 4. Ruta inexistente
 GET /api/otra-ruta
 
 Respuesta esperada:
@@ -32,9 +43,11 @@ Respuesta esperada:
 - No guardar claves API en el frontend.
 - No publicar contraseñas ni tokens.
 - Configurar autenticación y límites de uso antes de abrir el servicio al público.
+- Restringir CORS antes de producción.
 
 ## Estado actual
 Backend inicial creado.
+Sistema de proveedores registrado.
+Proveedor simulado disponible.
 Pruebas documentadas.
-Proveedores de IA pendientes de conexión.
-
+Proveedores reales pendientes de conexión.
