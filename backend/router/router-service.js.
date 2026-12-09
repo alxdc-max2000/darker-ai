@@ -1,0 +1,26 @@
+
+/**
+ * DARKER AI
+ * Servicio de ejecución de solicitudes.
+ */
+
+import {
+  routeAIRequest
+} from "./ai-router.js";
+
+export async function executeAI(request, env) {
+  try {
+    const result = await routeAIRequest(request, env);
+
+    return {
+      success: true,
+      data: result
+    };
+
+  } catch (error) {
+    return {
+      success: false,
+      error: error.message || "Error interno."
+    };
+  }
+}
