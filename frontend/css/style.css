@@ -1,11 +1,15 @@
-/* DARKER AI - Estilos principales */
+
+/* DARKER AI - Professional Interface */
 
 :root {
   --background: #080808;
-  --surface: #151515;
-  --primary: #8b0000;
+  --surface: #111111;
+  --surface-light: #1b1b1b;
+  --primary: #a00000;
+  --primary-hover: #d00000;
   --text: #ffffff;
-  --muted: #aaaaaa;
+  --muted: #999999;
+  --border: #292929;
 }
 
 * {
@@ -14,7 +18,64 @@
 
 body {
   margin: 0;
+  min-height: 100vh;
   background: var(--background);
   color: var(--text);
   font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 25px 20px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 5px;
+}
+
+header p {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+main {
+  width: 90%;
+  max-width: 900px;
+  margin: 70px auto;
+}
+
+section {
+  padding: 35px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  text-align: center;
+}
+
+section h2 {
+  font-size: 26px;
+}
+
+section p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+button {
+  margin-top: 25px;
+  padding: 15px 25px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--primary-hover);
 }
