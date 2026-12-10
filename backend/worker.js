@@ -10,6 +10,8 @@ import { initializeModels } from "./models/model-bootstrap.js";
 import { initializeConfig } from "./ai-config/config-bootstrap.js";
 import { validateAIRequest } from "./security/request-validator.js";
 
+const MAX_REQUEST_SIZE = 100000;
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
@@ -37,6 +39,7 @@ export default {
       });
     }
 
+    // Estado del backend
     if (url.pathname === "/api/health" && request.method === "GET") {
       return response({
         name: "DARKER AI",
@@ -45,6 +48,7 @@ export default {
       });
     }
 
+    // Lista de proveedores
     if (url.pathname === "/api/models" && request.method === "GET") {
       return response({
         models: getAllProviders(),
@@ -52,6 +56,7 @@ export default {
       });
     }
 
+    // Model Hub
     if (url.pathname === "/api/model-hub" && request.method === "GET") {
       return response({
         models: initializeModels(),
@@ -59,6 +64,7 @@ export default {
       });
     }
 
+    // Configuración de IA
     if (url.pathname === "/api/config" && request.method === "GET") {
       return response({
         config: initializeConfig(),
@@ -66,23 +72,53 @@ export default {
       });
     }
 
- if (url.pathname === "/api/ai" && request.method !== "POST") {
-  return response({
-    success: false,
-    error: "Método no permitido. Utiliza POST."
-  }, 405);
-}
+    // Rechazar métodos no permitidos
+    if (url.pathname === "/api/ai" && request.method !== "POST") {
+      return response({
+        success: false,
+        error: "Método no permitido. Utiliza POST."
+      }, 405);
+    }
+
+    // Ejecución de tareas de IA
     if (url.pathname === "/api/ai" && request.method === "POST") {
       try {
-const contentLength = Number(request.headers.get("Content-Length") || 0);
+        const contentLength = Number(
+          request.headers.get("Content-Length") || 0
+        );
 
-if (contentLength > 100000) {
-  return response({
-    success: false,
-    error: "La solicitud supera el tamaño permitido."
-  }, 413);
-}
-        const requestData = await request.json();
+        if (
+          Number.isFinite(contentLength) &&
+          contentLength > MAX_REQUEST_SIZE
+        ) {
+          return response({
+            success: false,
+            error: "La solicitud supera el tamaño permitido."
+          }, 413);
+        }
+
+        const requestDataText = await request.text();
+
+        const actualSize = new TextEncoder()
+          .encode(requestDataText).length;
+
+        if (actualSize > MAX_REQUEST_SIZE) {
+          return response({
+            success: false,
+            error: "La solicitud supera el tamaño permitido."
+          }, 413);
+        }
+
+        let requestData;
+
+        try {
+          requestData = JSON.parse(requestDataText);
+        } catch {
+          return response({
+            success: false,
+            error: "El formato JSON no es válido."
+          }, 400);
+        }
 
         validateAIRequest(requestData);
 
@@ -98,6 +134,7 @@ if (contentLength > 100000) {
       }
     }
 
+    // Ruta no encontrada
     return response({
       error: "Ruta no encontrada",
       application: "DARKER AI"
