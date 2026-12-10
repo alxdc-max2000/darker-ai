@@ -8,6 +8,7 @@ import { executeAI } from "./router/router-service.js";
 import { getAllProviders } from "./providers/provider-registry.js";
 import { initializeModels } from "./models/model-bootstrap.js";
 import { initializeConfig } from "./ai-config/config-bootstrap.js";
+import { validateAIRequest } from "./security/request-validator.js";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -36,7 +37,6 @@ export default {
       });
     }
 
-    // Estado del backend
     if (url.pathname === "/api/health" && request.method === "GET") {
       return response({
         name: "DARKER AI",
@@ -45,7 +45,6 @@ export default {
       });
     }
 
-    // Lista de proveedores
     if (url.pathname === "/api/models" && request.method === "GET") {
       return response({
         models: getAllProviders(),
@@ -53,7 +52,6 @@ export default {
       });
     }
 
-    // Model Hub
     if (url.pathname === "/api/model-hub" && request.method === "GET") {
       return response({
         models: initializeModels(),
@@ -61,7 +59,6 @@ export default {
       });
     }
 
-    // Configuración de IA
     if (url.pathname === "/api/config" && request.method === "GET") {
       return response({
         config: initializeConfig(),
@@ -69,10 +66,11 @@ export default {
       });
     }
 
-    // Ejecución de tareas de IA
     if (url.pathname === "/api/ai" && request.method === "POST") {
       try {
         const requestData = await request.json();
+
+        validateAIRequest(requestData);
 
         const result = await executeAI(requestData, env);
 
@@ -81,12 +79,11 @@ export default {
       } catch (error) {
         return response({
           success: false,
-          error: "No se pudo procesar la solicitud."
+          error: error.message || "No se pudo procesar la solicitud."
         }, 400);
       }
     }
 
-    // Ruta no encontrada
     return response({
       error: "Ruta no encontrada",
       application: "DARKER AI"
