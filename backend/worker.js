@@ -66,6 +66,12 @@ export default {
       });
     }
 
+ if (url.pathname === "/api/ai" && request.method !== "POST") {
+  return response({
+    success: false,
+    error: "Método no permitido. Utiliza POST."
+  }, 405);
+}
     if (url.pathname === "/api/ai" && request.method === "POST") {
       try {
 const contentLength = Number(request.headers.get("Content-Length") || 0);
