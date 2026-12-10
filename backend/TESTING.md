@@ -30,7 +30,16 @@ Respuesta esperada:
 - Incluye DARKER AI Mock Model.
 - message: Model Hub de DARKER AI operativo.
 
-### 4. Ejecución de tareas de IA
+### 4. Configuración de IA
+GET /api/config
+
+Respuesta esperada:
+- config: configuración predeterminada de DARKER AI.
+- defaultProvider: mock-provider.
+- defaultModel: darker-mock-model.
+- message: Configuración de DARKER AI cargada correctamente.
+
+### 5. Ejecución de tareas de IA
 POST /api/ai
 
 Tareas de prueba admitidas:
@@ -40,7 +49,7 @@ Tareas de prueba admitidas:
 
 El proveedor simulado devuelve una respuesta de prueba. No genera imágenes reales ni utiliza modelos externos.
 
-### 5. Ruta inexistente
+### 6. Ruta inexistente
 GET /api/otra-ruta
 
 Respuesta esperada:
@@ -52,11 +61,15 @@ Respuesta esperada:
 - No publicar contraseñas ni tokens.
 - Configurar autenticación y límites de uso antes de abrir el servicio al público.
 - Restringir CORS antes de producción.
+- No exponer configuraciones privadas ni secretos mediante rutas públicas.
 
 ## Estado actual
 Backend inicial creado.
 Sistema de proveedores registrado.
 Proveedor simulado disponible.
-Model Hub integrado en el código.
+Model Hub integrado.
+AI Config integrado.
 Pruebas documentadas.
 Proveedores reales pendientes de conexión.
+Generación real de imágenes pendiente.
+Autenticación y seguridad avanzada pendientes.
