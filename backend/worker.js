@@ -7,6 +7,7 @@
 import { executeAI } from "./router/router-service.js";
 import { getAllProviders } from "./providers/provider-registry.js";
 import { initializeModels } from "./models/model-bootstrap.js";
+import { initializeConfig } from "./ai-config/config-bootstrap.js";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -35,6 +36,7 @@ export default {
       });
     }
 
+    // Estado del backend
     if (url.pathname === "/api/health" && request.method === "GET") {
       return response({
         name: "DARKER AI",
@@ -43,6 +45,7 @@ export default {
       });
     }
 
+    // Lista de proveedores
     if (url.pathname === "/api/models" && request.method === "GET") {
       return response({
         models: getAllProviders(),
@@ -50,6 +53,7 @@ export default {
       });
     }
 
+    // Model Hub
     if (url.pathname === "/api/model-hub" && request.method === "GET") {
       return response({
         models: initializeModels(),
@@ -57,9 +61,19 @@ export default {
       });
     }
 
+    // Configuración de IA
+    if (url.pathname === "/api/config" && request.method === "GET") {
+      return response({
+        config: initializeConfig(),
+        message: "Configuración de DARKER AI cargada correctamente."
+      });
+    }
+
+    // Ejecución de tareas de IA
     if (url.pathname === "/api/ai" && request.method === "POST") {
       try {
         const requestData = await request.json();
+
         const result = await executeAI(requestData, env);
 
         return response(result, result.success ? 200 : 400);
@@ -72,6 +86,7 @@ export default {
       }
     }
 
+    // Ruta no encontrada
     return response({
       error: "Ruta no encontrada",
       application: "DARKER AI"
