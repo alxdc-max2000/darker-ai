@@ -68,6 +68,14 @@ export default {
 
     if (url.pathname === "/api/ai" && request.method === "POST") {
       try {
+const contentLength = Number(request.headers.get("Content-Length") || 0);
+
+if (contentLength > 100000) {
+  return response({
+    success: false,
+    error: "La solicitud supera el tamaño permitido."
+  }, 413);
+}
         const requestData = await request.json();
 
         validateAIRequest(requestData);
